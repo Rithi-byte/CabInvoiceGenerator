@@ -42,4 +42,11 @@ class InvoiceGeneratorTest {
         Ride[] rides = {new Ride(2.0, 5), new Ride(0.1, 1)};
         assertEquals(30.0, invoiceGenerator.calculateTotalFare(rides), DELTA);
     }
+
+    // UC3: 2 rides, total 30, average 15
+    @Test
+    void givenMultipleRides_ShouldReturnInvoiceSummary() {
+        Ride[] rides = {new Ride(2.0, 5), new Ride(0.1, 1)};
+        assertEquals(new InvoiceSummary(2, 30.0), invoiceGenerator.generateInvoice(rides));
+    }
 }

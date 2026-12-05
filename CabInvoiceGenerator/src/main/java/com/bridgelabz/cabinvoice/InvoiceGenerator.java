@@ -8,6 +8,10 @@ package com.bridgelabz.cabinvoice;
  * UC2 - Multiple Rides
  * The invoice generator should take in multiple rides and calculate the
  * aggregate total for all.
+ *
+ * UC3 - Enhanced Invoice
+ * The invoice generator should return the total number of rides, the total
+ * fare and the average fare per ride.
  */
 public class InvoiceGenerator {
 
@@ -32,5 +36,10 @@ public class InvoiceGenerator {
             totalFare += calculateFare(ride.getDistanceInKm(), ride.getTimeInMinutes());
         }
         return totalFare;
+    }
+
+    // Builds the full invoice for a set of rides
+    public InvoiceSummary generateInvoice(Ride... rides) {
+        return new InvoiceSummary(rides.length, calculateTotalFare(rides));
     }
 }

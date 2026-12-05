@@ -2,10 +2,12 @@ package com.bridgelabz.cabinvoice;
 
 /*
  * UC1 - Calculate Fare
- *
  * Given distance and time, the invoice generator should return the total fare
- * for the journey.
- * Cost: Rs. 10 per kilometer + Rs. 1 per minute. Minimum fare: Rs. 5.
+ * for the journey. Cost: Rs. 10 per km + Rs. 1 per minute. Minimum fare: Rs. 5.
+ *
+ * UC2 - Multiple Rides
+ * The invoice generator should take in multiple rides and calculate the
+ * aggregate total for all.
  */
 public class InvoiceGenerator {
 
@@ -21,5 +23,14 @@ public class InvoiceGenerator {
         }
         double totalFare = distanceInKm * COST_PER_KILOMETER + timeInMinutes * COST_PER_MINUTE;
         return Math.max(totalFare, MINIMUM_FARE);
+    }
+
+    // Adds up the fare of every ride
+    public double calculateTotalFare(Ride... rides) {
+        double totalFare = 0;
+        for (Ride ride : rides) {
+            totalFare += calculateFare(ride.getDistanceInKm(), ride.getTimeInMinutes());
+        }
+        return totalFare;
     }
 }

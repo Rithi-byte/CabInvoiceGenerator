@@ -49,4 +49,25 @@ class InvoiceGeneratorTest {
         Ride[] rides = {new Ride(2.0, 5), new Ride(0.1, 1)};
         assertEquals(new InvoiceSummary(2, 30.0), invoiceGenerator.generateInvoice(rides));
     }
+
+    // UC5: premium 2 km and 5 min = 2 * 15 + 5 * 2 = 40
+    @Test
+    void givenPremiumRide_ShouldReturnPremiumFare() {
+        Ride premiumRide = new Ride(2.0, 5, RideCategory.PREMIUM);
+        assertEquals(40.0, invoiceGenerator.calculateFare(premiumRide), DELTA);
+    }
+
+    // UC5: premium 0.1 km and 1 min = 3.5, below the premium minimum, so 20 is charged
+    @Test
+    void givenShortPremiumRide_ShouldReturnPremiumMinimumFare() {
+        Ride premiumRide = new Ride(0.1, 1, RideCategory.PREMIUM);
+        assertEquals(20.0, invoiceGenerator.calculateFare(premiumRide), DELTA);
+    }
+
+    // UC5: normal 25 + premium 40 = 65 across 2 rides, average 32.5
+    @Test
+    void givenNormalAndPremiumRides_ShouldReturnCombinedInvoice() {
+        Ride[] rides = {new Ride(2.0, 5, RideCategory.NORMAL), new Ride(2.0, 5, RideCategory.PREMIUM)};
+        assertEquals(new InvoiceSummary(2, 65.0), invoiceGenerator.generateInvoice(rides));
+    }
 }

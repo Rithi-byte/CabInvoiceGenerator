@@ -12,28 +12,27 @@ package com.bridgelabz.cabinvoice;
  * UC3 - Enhanced Invoice
  * The invoice generator should return the total number of rides, the total
  * fare and the average fare per ride.
+ *
+ * UC5 - Premium Rides
+ * Each ride is priced according to its category (Normal or Premium).
  */
 public class InvoiceGenerator {
 
-    private static final double COST_PER_KILOMETER = 10.0;
-    private static final double COST_PER_MINUTE = 1.0;
-    private static final double MINIMUM_FARE = 5.0;
-
-    // Calculates the fare for one journey, never charging below the minimum fare
+    // Normal-ride fare, kept for single journeys without a category
     public double calculateFare(double distanceInKm, int timeInMinutes) {
-        // Negative values are invalid input
-        if (distanceInKm < 0 || timeInMinutes < 0) {
-            throw new IllegalArgumentException("Distance and time cannot be negative");
-        }
-        double totalFare = distanceInKm * COST_PER_KILOMETER + timeInMinutes * COST_PER_MINUTE;
-        return Math.max(totalFare, MINIMUM_FARE);
+        return RideCategory.NORMAL.calculateFare(distanceInKm, timeInMinutes);
+    }
+
+    // Fare for one ride, using that ride's own category
+    public double calculateFare(Ride ride) {
+        return ride.getRideCategory().calculateFare(ride.getDistanceInKm(), ride.getTimeInMinutes());
     }
 
     // Adds up the fare of every ride
     public double calculateTotalFare(Ride... rides) {
         double totalFare = 0;
         for (Ride ride : rides) {
-            totalFare += calculateFare(ride.getDistanceInKm(), ride.getTimeInMinutes());
+            totalFare += calculateFare(ride);
         }
         return totalFare;
     }
